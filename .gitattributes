@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.cs      text diff=csharp
+*.py      text diff=python
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.json    text eol=lf diff=json
+*.md      text eol=lf
+*.txt     text eol=lf
+*.ini     text eol=crlf
+
+*.otf binary
+*.ttf binary
+*.dll binary
+*.exe binary
+*.zip binary
+*.png binary

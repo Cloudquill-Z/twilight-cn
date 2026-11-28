@@ -1,0 +1,44 @@
+# 冷战热斗（Twilight Struggle）Steam 版简体中文汉化补丁 v1.0
+
+适用版本：Steam 正式版 1.4.11.167（Unity 6000.0.58f2，IL2CPP）
+汉化范围：主菜单/设置、离线与在线界面、地图国家名与地区名、对局 HUD、卡牌名称与卡牌效果文本、规则书、教程框架、成就/个人资料等大部分界面。
+字体：Noto Sans SC（SIL Open Font License 1.1，字体文件已随补丁附带并做了子集化）。
+
+## 安装方法
+
+1. 关闭游戏和 Steam（或至少关闭游戏）。
+2. 双击 `安装汉化.bat`。
+   - 如果提示用户账户控制（UAC），请选择“是”。
+   - 程序会自动从 Steam 注册表/常见路径查找游戏目录；如果找不到，会提示你粘贴游戏安装目录（包含 `TwilightStruggle.exe` 的文件夹）。
+3. 安装完成后启动游戏。**第一次启动会慢 1–2 分钟**，因为 BepInEx 需要生成 IL2CPP 中间程序集，请耐心等待，不要重复点击。
+4. 进入游戏后应为中文界面。如仍为英文，请查看 `BepInEx\LogOutput.log` 是否有 `[TwilightCN] translations loaded` 字样。
+
+> 注意：安装程序会向游戏目录写入 BepInEx 框架（`BepInEx`、`dotnet`、`winhttp.dll`、`doorstop_config.ini` 等）。如果检测到你已安装其他 BepInEx 组件，会先把原文件备份到游戏目录下的 `TwilightCN_backup_时间戳` 文件夹。
+
+## 卸载方法
+
+1. 关闭游戏。
+2. 双击 `卸载汉化.bat`（需要管理员权限）。
+3. 程序会删除本补丁添加的文件，并在安装时检测到旧 BepInEx 的情况下尝试还原备份。
+
+## 已知限制 / 说明
+
+- 本补丁通过 BepInEx 插件在运行时完成文本替换与中文字体注入，**不修改游戏原始 resources.assets 等资源文件**，因此对 Steam 校验更友好；但游戏大版本更新后，如果 BepInEx/插件失效，可能需要更新补丁。
+- 教程中的部分动态提示、少量成就描述、卡牌图鉴顶部 “EARLY WAR / MID WAR / LATE WAR” 标签、地图上巨型的 “U.S.A. / U.S.S.R.” 装饰字仍可能是英文（这些内容部分以图片/预烘焙形式存在，未做图片重绘）。
+- 中文文本经过人工/大语言模型翻译，并参考了旧版“GKChP 汉化组”补丁的术语与措辞；如发现漏译或错译，欢迎反馈。
+- 若游戏更新导致补丁失效：先运行 `卸载汉化.bat`，再重新安装本补丁；如果仍无效，说明游戏结构已变化，需要更新补丁版本。
+- 本补丁不含任何游戏本体内容，使用前请确保你已通过 Steam 合法拥有《Twilight Struggle》。
+
+## 文件说明
+
+- `BepInEx\plugins\TwilightCN\TwilightCN.dll`：汉化插件（字体注入 + 文本替换）
+- `BepInEx\plugins\TwilightCN\translations.json`：本地化文本译文（1208 条）
+- `BepInEx\plugins\TwilightCN\ui_extra.json`：界面补充词条（地图国家名、HUD、设置项等）
+- `BepInEx\plugins\TwilightCN\font.otf`：Noto Sans SC 中文字体子集
+- `字体许可-OFL.txt`：字体许可协议
+
+## 致谢
+
+- 旧版“冷战热斗 GKChP 汉化测试版（20200429）”提供了术语与部分措辞参考。
+- BepInEx 6 IL2CPP 提供运行时插件框架。
+- Noto Sans SC 提供中文字形（SIL OFL 1.1）。

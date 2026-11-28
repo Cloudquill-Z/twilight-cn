@@ -1,0 +1,3 @@
+# 制作汉化时用到的第三方库（仅 scripts/ 需要）
+UnityPy>=1.10.0
+fonttools>=4.40.0
